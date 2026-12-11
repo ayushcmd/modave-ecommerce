@@ -146,56 +146,56 @@ export const products: Product[] = [
         "colour": "Sand",
         "hex": "#bd9f7d",
         "stock": 4,
-        "image": "/images/products/studio-blazer-1.svg"
+        "image": "https://images.pexels.com/photos/12911882/pexels-photo-12911882.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "S",
         "colour": "Sand",
         "hex": "#bd9f7d",
         "stock": 5,
-        "image": "/images/products/studio-blazer-1.svg"
+        "image": "https://images.pexels.com/photos/12911882/pexels-photo-12911882.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
         "colour": "Sand",
         "hex": "#bd9f7d",
         "stock": 6,
-        "image": "/images/products/studio-blazer-1.svg"
+        "image": "https://images.pexels.com/photos/12911882/pexels-photo-12911882.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
         "colour": "Sand",
         "hex": "#bd9f7d",
         "stock": 0,
-        "image": "/images/products/studio-blazer-1.svg"
+        "image": "https://images.pexels.com/photos/12911882/pexels-photo-12911882.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "XS",
         "colour": "Black",
         "hex": "#25262b",
         "stock": 5,
-        "image": "/images/products/studio-blazer-2.svg"
+        "image": "https://images.pexels.com/photos/3917671/pexels-photo-3917671.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "S",
         "colour": "Black",
         "hex": "#25262b",
         "stock": 6,
-        "image": "/images/products/studio-blazer-2.svg"
+        "image": "https://images.pexels.com/photos/3917671/pexels-photo-3917671.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
         "colour": "Black",
         "hex": "#25262b",
         "stock": 0,
-        "image": "/images/products/studio-blazer-2.svg"
+        "image": "https://images.pexels.com/photos/3917671/pexels-photo-3917671.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
         "colour": "Black",
         "hex": "#25262b",
         "stock": 2,
-        "image": "/images/products/studio-blazer-2.svg"
+        "image": "https://images.pexels.com/photos/3917671/pexels-photo-3917671.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   },
@@ -211,56 +211,56 @@ export const products: Product[] = [
         "colour": "Black",
         "hex": "#24262b",
         "stock": 5,
-        "image": "/images/products/midi-dress-1.svg"
+        "image": "https://images.pexels.com/photos/7466265/pexels-photo-7466265.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "S",
         "colour": "Black",
         "hex": "#24262b",
         "stock": 6,
-        "image": "/images/products/midi-dress-1.svg"
+        "image": "https://images.pexels.com/photos/7466265/pexels-photo-7466265.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
         "colour": "Black",
         "hex": "#24262b",
         "stock": 0,
-        "image": "/images/products/midi-dress-1.svg"
+        "image": "https://images.pexels.com/photos/7466265/pexels-photo-7466265.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
         "colour": "Black",
         "hex": "#24262b",
         "stock": 2,
-        "image": "/images/products/midi-dress-1.svg"
+        "image": "https://images.pexels.com/photos/7466265/pexels-photo-7466265.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "XS",
         "colour": "Rust",
         "hex": "#a84a31",
         "stock": 6,
-        "image": "/images/products/midi-dress-2.svg"
+        "image": "https://images.pexels.com/photos/12569274/pexels-photo-12569274.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "S",
         "colour": "Rust",
         "hex": "#a84a31",
         "stock": 0,
-        "image": "/images/products/midi-dress-2.svg"
+        "image": "https://images.pexels.com/photos/12569274/pexels-photo-12569274.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
         "colour": "Rust",
         "hex": "#a84a31",
         "stock": 2,
-        "image": "/images/products/midi-dress-2.svg"
+        "image": "https://images.pexels.com/photos/12569274/pexels-photo-12569274.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
         "colour": "Rust",
         "hex": "#a84a31",
         "stock": 3,
-        "image": "/images/products/midi-dress-2.svg"
+        "image": "https://images.pexels.com/photos/12569274/pexels-photo-12569274.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   },
