@@ -269,128 +269,128 @@ export const products: Product[] = [
     "name": "Playday hoodie",
     "category": "Kids",
     "price": 899,
-    "description": "An easy pullover hoodie with a roomy front pocket for everyday adventures.",
+    "description": "A casual hooded layer for everyday adventures, with a choice of green and lilac styles.",
     "variants": [
       {
         "size": "4–5 Y",
-        "colour": "Sage",
-        "hex": "#87a28d",
+        "colour": "Green",
+        "hex": "#667e58",
         "stock": 6,
-        "image": "/images/products/playday-hoodie-1.svg"
+        "image": "https://images.pexels.com/photos/1858058/pexels-photo-1858058.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "6–7 Y",
-        "colour": "Sage",
-        "hex": "#87a28d",
+        "colour": "Green",
+        "hex": "#667e58",
         "stock": 0,
-        "image": "/images/products/playday-hoodie-1.svg"
+        "image": "https://images.pexels.com/photos/1858058/pexels-photo-1858058.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "8–9 Y",
-        "colour": "Sage",
-        "hex": "#87a28d",
+        "colour": "Green",
+        "hex": "#667e58",
         "stock": 2,
-        "image": "/images/products/playday-hoodie-1.svg"
+        "image": "https://images.pexels.com/photos/1858058/pexels-photo-1858058.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "10–11 Y",
-        "colour": "Sage",
-        "hex": "#87a28d",
+        "colour": "Green",
+        "hex": "#667e58",
         "stock": 3,
-        "image": "/images/products/playday-hoodie-1.svg"
+        "image": "https://images.pexels.com/photos/1858058/pexels-photo-1858058.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "4–5 Y",
         "colour": "Lilac",
         "hex": "#a49bc3",
         "stock": 0,
-        "image": "/images/products/playday-hoodie-2.svg"
+        "image": "https://images.pexels.com/photos/35804457/pexels-photo-35804457.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "6–7 Y",
         "colour": "Lilac",
         "hex": "#a49bc3",
         "stock": 2,
-        "image": "/images/products/playday-hoodie-2.svg"
+        "image": "https://images.pexels.com/photos/35804457/pexels-photo-35804457.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "8–9 Y",
         "colour": "Lilac",
         "hex": "#a49bc3",
         "stock": 3,
-        "image": "/images/products/playday-hoodie-2.svg"
+        "image": "https://images.pexels.com/photos/35804457/pexels-photo-35804457.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "10–11 Y",
         "colour": "Lilac",
         "hex": "#a49bc3",
         "stock": 4,
-        "image": "/images/products/playday-hoodie-2.svg"
+        "image": "https://images.pexels.com/photos/35804457/pexels-photo-35804457.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   },
   {
     "id": "weekend-joggers",
-    "name": "Weekend joggers",
+    "name": "Weekend casual pants",
     "category": "Kids",
     "price": 799,
-    "description": "Relaxed joggers with a tapered leg and an elasticated waistband.",
+    "description": "Relaxed everyday trousers for easy, comfortable styling.",
     "variants": [
       {
         "size": "4–5 Y",
-        "colour": "Navy",
-        "hex": "#384965",
+        "colour": "Blue",
+        "hex": "#48638a",
         "stock": 0,
-        "image": "/images/products/weekend-joggers-1.svg"
+        "image": "https://images.pexels.com/photos/6093535/pexels-photo-6093535.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "6–7 Y",
-        "colour": "Navy",
-        "hex": "#384965",
+        "colour": "Blue",
+        "hex": "#48638a",
         "stock": 2,
-        "image": "/images/products/weekend-joggers-1.svg"
+        "image": "https://images.pexels.com/photos/6093535/pexels-photo-6093535.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "8–9 Y",
-        "colour": "Navy",
-        "hex": "#384965",
+        "colour": "Blue",
+        "hex": "#48638a",
         "stock": 3,
-        "image": "/images/products/weekend-joggers-1.svg"
+        "image": "https://images.pexels.com/photos/6093535/pexels-photo-6093535.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "10–11 Y",
-        "colour": "Navy",
-        "hex": "#384965",
+        "colour": "Blue",
+        "hex": "#48638a",
         "stock": 4,
-        "image": "/images/products/weekend-joggers-1.svg"
+        "image": "https://images.pexels.com/photos/6093535/pexels-photo-6093535.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "4–5 Y",
-        "colour": "Oat",
+        "colour": "Beige",
         "hex": "#c7b79d",
         "stock": 2,
-        "image": "/images/products/weekend-joggers-2.svg"
+        "image": "https://images.pexels.com/photos/8654764/pexels-photo-8654764.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "6–7 Y",
-        "colour": "Oat",
+        "colour": "Beige",
         "hex": "#c7b79d",
         "stock": 3,
-        "image": "/images/products/weekend-joggers-2.svg"
+        "image": "https://images.pexels.com/photos/8654764/pexels-photo-8654764.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "8–9 Y",
-        "colour": "Oat",
+        "colour": "Beige",
         "hex": "#c7b79d",
         "stock": 4,
-        "image": "/images/products/weekend-joggers-2.svg"
+        "image": "https://images.pexels.com/photos/8654764/pexels-photo-8654764.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "10–11 Y",
-        "colour": "Oat",
+        "colour": "Beige",
         "hex": "#c7b79d",
         "stock": 5,
-        "image": "/images/products/weekend-joggers-2.svg"
+        "image": "https://images.pexels.com/photos/8654764/pexels-photo-8654764.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   },
