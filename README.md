@@ -22,7 +22,7 @@ The proposal outlines proposed work. Implemented functionality and current limit
 
 MODAVÉ is a B2C fashion project developed for **ClientHunt — Freelanthropy**, serving Men, Women, Kids and Accessories shoppers. Its visual identity uses a black-and-orange textured gradient, bold typography and rounded controls.
 
-The application includes an editorial storefront and customer registration, login and profile management backed by an Express API and MongoDB. Account functionality has been tested locally. The [live storefront](https://modave-two.vercel.app) is deployed on Vercel; production account services await hosted database and session configuration. Collection cards are previews, and purchasing is not implemented.
+The application includes an editorial storefront and customer registration, login and profile management backed by an Express API and MongoDB. Account functionality has been tested locally. The [live storefront](https://modave-two.vercel.app) is deployed on Vercel; production account services await hosted database and session configuration. Collection cards link to a browseable sample catalogue with search, category filters and product detail pages. Purchasing is not implemented.
 
 ## Technology Stack
 
@@ -131,6 +131,7 @@ Vite proxies `/api` to port 5000. If port 5173 is occupied, use the URL printed 
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Check both TypeScript workspaces |
 | `npm test` | Run the MongoDB API integration suite |
+| `node --test client/tests/catalogue.test.mjs` | Run sample catalogue and variant tests (Node 24) |
 | `vercel --prod` | Deploy from the root using `vercel.json` |
 
 Build output is written to `client/dist` and `server/dist`. The compiled API does not serve the frontend; Vercel serves the client separately and routes `/api` to `api/index.ts`. Other production hosting needs HTTPS and a same-origin reverse proxy.
@@ -143,11 +144,12 @@ Tests require MongoDB on port 27017 and use only the isolated `modave_test` data
 modave/
 ├── api/index.ts                 # Vercel API entry
 ├── client/
-│   ├── public/                  # Favicon and collection images
+│   ├── public/                  # Favicon, collection photos and product SVGs
 │   ├── src/
 │   │   ├── components/          # Layout and hero
 │   │   ├── context/             # Authentication and theme
-│   │   ├── pages/               # Home, authentication and profile
+│   │   ├── data/catalogue.ts    # Sample products and variant helpers
+│   │   ├── pages/               # Home, catalogue, authentication and profile
 │   │   ├── services/api.ts      # API client and CSRF handling
 │   │   ├── styles/              # Design tokens and hero styles
 │   │   ├── App.tsx              # Routes and 404 view
@@ -184,7 +186,9 @@ Generated files, dependencies, private environments and local database storage a
 
 | Feature | Current implementation |
 | --- | --- |
-| Storefront | Responsive homepage, four collection previews, brand story and branded 404 |
+| Storefront | Responsive homepage, four collection links, brand story and branded 404 |
+| Catalogue | Eight sample products across Men, Women, Kids and Accessories, category filtering and search |
+| Product details | INR prices, descriptions, original local SVG product illustrations, colour/size combinations and sample stock checks |
 | Navigation and theme | Category section links, mobile menu and persistent light/dark preference |
 | Registration and login | Real API integration, normalized emails, duplicate prevention and session restoration |
 | Input validation | Client form checks and strict server schemas, including password confirmation |
@@ -194,7 +198,7 @@ Generated files, dependencies, private environments and local database storage a
 | API protection | CSRF tokens, HTTP-only cookies, authentication rate limits, Helmet and a 16 KB JSON body limit |
 | Error handling | Form feedback, loading states, network errors and unavailable-service responses |
 
-The browser routes are `/`, `/register`, `/login` and `/profile`. The API provides health, CSRF, registration, login, logout, current-user and profile endpoints. Profile authorization uses the session's user ID.
+The browser routes are `/`, `/products`, `/products/:productId`, `/register`, `/login` and `/profile`. The API provides health, CSRF, registration, login, logout, current-user and profile endpoints. Profile authorization uses the session's user ID.
 
 On 11 December 2026, lint, type checking and the production build passed, and ten local API integration tests passed. Browser checks also verified signup, login, refresh persistence, profile updates, logout and expired-session handling. See the [verification report](docs/verification.md) for scope and remaining limits. This is local verification, not confirmation of production account availability.
 
@@ -203,7 +207,8 @@ The hero adapts the owner's PortfolioStore99 shader and styles. Collection photo
 ## Known Limitations
 
 - **Production accounts:** Hosted MongoDB and session configuration are pending. Registration, login and profile updates are not operational on the deployed storefront. The Vercel API returns 503 for unavailable account services and health; guest session restoration returns 401.
-- **Shopping functionality:** Product catalogue, category filtering, search, product details, size/colour selection, stock validation, cart, checkout, payments, order confirmation and order history are not implemented. Category links scroll to editorial previews.
+- **Shopping functionality:** The catalogue uses typed sample data in `client/src/data/catalogue.ts`, not MongoDB. Stock is illustrative, not persistent inventory. Cart, checkout, payments, order confirmation and order history are not implemented. Catalogue browsing works without account services.
+- **Catalogue verification:** New catalogue and variant tests are provided but have not been executed in this branch review. The earlier verification report applies to authentication and the original storefront only.
 - **Account lifecycle:** Email verification, password reset, social login and account deletion are absent.
 - **Coverage and accessibility:** Automated tests cover API scenarios; browser flows were checked manually through automation but have no committed browser test suite. Reduced motion uses the CSS hero fallback; accessibility has not been fully audited.
 - **Production hardening:** Rate limits use process memory and are not shared across Vercel instances. The root TypeScript build covers the workspaces; Vercel compiles the API entry separately.
