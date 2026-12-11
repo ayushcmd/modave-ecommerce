@@ -399,21 +399,21 @@ export const products: Product[] = [
     "name": "City crossbody bag",
     "category": "Accessories",
     "price": 1299,
-    "description": "A compact everyday crossbody with a simple flap and adjustable strap.",
+    "description": "A versatile crossbody bag with a clean silhouette and a shoulder strap for everyday styling.",
     "variants": [
       {
         "size": "One size",
         "colour": "Black",
         "hex": "#28292e",
         "stock": 2,
-        "image": "/images/products/city-crossbody-1.svg"
+        "image": "https://images.pexels.com/photos/32498610/pexels-photo-32498610.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "One size",
         "colour": "Tan",
         "hex": "#aa7753",
         "stock": 3,
-        "image": "/images/products/city-crossbody-2.svg"
+        "image": "https://images.pexels.com/photos/22432989/pexels-photo-22432989.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   },
@@ -422,21 +422,21 @@ export const products: Product[] = [
     "name": "Frame sunglasses",
     "category": "Accessories",
     "price": 599,
-    "description": "A clean, softly squared frame for a modern finishing touch.",
+    "description": "Contemporary sunglasses with tinted lenses and a bold frame for a modern finishing touch.",
     "variants": [
       {
         "size": "One size",
         "colour": "Black",
         "hex": "#28292e",
         "stock": 0,
-        "image": "/images/products/frame-sunglasses-1.svg"
+        "image": "https://images.pexels.com/photos/8360305/pexels-photo-8360305.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "One size",
         "colour": "Tortoise",
         "hex": "#80513b",
         "stock": 0,
-        "image": "/images/products/frame-sunglasses-2.svg"
+        "image": "https://images.pexels.com/photos/29538708/pexels-photo-29538708.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   }

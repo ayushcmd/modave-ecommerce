@@ -144,7 +144,7 @@ Tests require MongoDB on port 27017 and use only the isolated `modave_test` data
 modave/
 ├── api/index.ts                 # Vercel API entry
 ├── client/
-│   ├── public/                  # Favicon, collection photos and product SVGs
+│   ├── public/                  # Favicon, collection photos and remaining product SVGs
 │   ├── src/
 │   │   ├── components/          # Layout and hero
 │   │   ├── context/             # Authentication and theme
@@ -188,7 +188,7 @@ Generated files, dependencies, private environments and local database storage a
 | --- | --- |
 | Storefront | Responsive homepage, four collection links, brand story and branded 404 |
 | Catalogue | Eight sample products across Men, Women, Kids and Accessories, category filtering and search |
-| Product details | INR prices, descriptions, original local SVG product illustrations, colour/size combinations and sample stock checks |
+| Product details | INR prices, descriptions, accessories stock photography and local SVG illustrations for other categories, colour/size combinations and sample stock checks |
 | Navigation and theme | Category section links, mobile menu and persistent light/dark preference |
 | Registration and login | Real API integration, normalized emails, duplicate prevention and session restoration |
 | Input validation | Client form checks and strict server schemas, including password confirmation |
@@ -203,6 +203,8 @@ The browser routes are `/`, `/products`, `/products/:productId`, `/register`, `/
 On 11 December 2026, lint, type checking and the production build passed, and ten local API integration tests passed. Browser checks also verified signup, login, refresh persistence, profile updates, logout and expired-session handling. See the [verification report](docs/verification.md) for scope and remaining limits. This is local verification, not confirmation of production account availability.
 
 The hero adapts the owner's PortfolioStore99 shader and styles. Collection photographs are used under the [Unsplash License](https://unsplash.com/license): [Ethan Hasenfratz](https://unsplash.com/photos/a-man-wearing-a-jacket-mgI2mkvUxEQ), [Artem Artemov](https://unsplash.com/photos/a-person-wearing-a-garment-6FRQpPxqF-o), [Yujia Tang](https://unsplash.com/photos/boy-in-white-t-shirt-and-blue-shorts-standing-on-seashore-during-daytime--CUg2tKMHV4) and [Mobina Ghazazani](https://unsplash.com/photos/a-black-leather-bag-on-a-yellow-background-lnbuoKz2GlM).
+
+Accessory product imagery uses representative stock photographs under the [Pexels License](https://www.pexels.com/license/), not photographs of verified MODAVÉ inventory: [Black bag](https://www.pexels.com/photo/stylish-black-leather-crossbody-bag-on-hay-32498610/), [Tan bag](https://www.pexels.com/photo/bag-with-belt-on-white-background-22432989/), [Black sunglasses](https://www.pexels.com/photo/grayscale-photo-of-a-sunglasses-on-a-white-surface-8360305/), [Tortoiseshell sunglasses](https://www.pexels.com/photo/stylish-tortoiseshell-sunglasses-on-beige-background-29538708/). Photos are served by the Pexels CDN and require an internet connection; the remaining categories use original SVG illustrations. Prices and stock remain sample data.
 
 ## Known Limitations
 

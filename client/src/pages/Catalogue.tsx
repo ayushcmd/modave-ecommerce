@@ -4,6 +4,12 @@ import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import { categories, filterProducts, findVariant, inStock, priceLabel, products, type Product } from '../data/catalogue';
 import '../styles/catalogue.css';
 
+function ProductImage({ src, alt, lazy = false }: { src: string; alt: string; lazy?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <div className="product-photo-unavailable" role="img" aria-label={alt + ' — image unavailable'}>Image unavailable</div>;
+  return <img src={src} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" onError={() => setFailed(true)}/>;
+}
+
 export function Catalogue() {
   const [params, setParams] = useSearchParams();
   const rawCategory = params.get('category') || '';
@@ -24,7 +30,7 @@ export function Catalogue() {
     </div>
     <p className="catalogue-count" role="status">{results.length} {results.length === 1 ? 'product' : 'products'}{category ? ' in ' + category : ''}</p>
     {results.length ? <div className="catalogue-grid">{results.map(product => <Link className="product-card" key={product.id} to={'/products/' + product.id}>
-      <div className="product-image"><img src={product.variants[0].image} alt={product.name + ' in ' + product.variants[0].colour} loading="lazy"/><span className="product-stock">{inStock(product) ? 'In stock' : 'Sold out'}</span></div>
+      <div className="product-image"><ProductImage key={product.variants[0].image} src={product.variants[0].image} alt={product.name + ' in ' + product.variants[0].colour} lazy/><span className="product-stock">{inStock(product) ? 'In stock' : 'Sold out'}</span></div>
       <div className="product-card-copy"><p className="product-category">{product.category}</p><h2>{product.name}</h2><p className="muted product-description">{product.description}</p><div className="product-price"><strong>{priceLabel(product.price)}</strong><ArrowUpRight size={18} aria-hidden="true"/></div></div>
     </Link>)}</div> : <div className="catalogue-empty"><h2>No products found.</h2><p className="muted">Try a different search or collection.</p><button className="button button-primary" onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>}
   </section>;
@@ -43,12 +49,13 @@ function ProductSelection({ product }: { product: Product }) {
   const sizes = [...new Set(product.variants.map(item => item.size))];
   const [colour, setColour] = useState('');
   const [size, setSize] = useState('');
+  const [previewColour, setPreviewColour] = useState('');
   const chosen = findVariant(product, colour, size);
-  const image = product.variants.find(item => item.colour === colour) || product.variants[0];
+  const image = product.variants.find(item => item.colour === (colour || previewColour)) || product.variants[0];
   return <section className="section-wrap catalogue-page">
     <Link className="catalogue-back" to={'/products?category=' + encodeURIComponent(product.category)}><ArrowLeft size={18}/> Back to {product.category}</Link>
     <div className="product-detail-grid">
-      <div className="product-detail-image"><img src={image.image} alt={product.name + ' in ' + image.colour}/></div>
+      <div><div className="product-detail-image"><ProductImage key={image.image} src={image.image} alt={product.name + ' in ' + image.colour}/></div>{!inStock(product) && colours.length > 1 && <div className="variant-options photo-preview" aria-label="Preview product colours">{colours.map(value => <button type="button" key={value} aria-pressed={image.colour === value} onClick={() => setPreviewColour(value)}>View {value}</button>)}</div>}</div>
       <div className="product-detail-copy">
         <p className="eyebrow orange">{product.category.toUpperCase()} / COLLECTION</p><h1>{product.name}</h1><p className="detail-price">{priceLabel(product.price)}</p><p className="muted">{product.description}</p>
         <fieldset className="variant-field"><legend>Colour{colour ? ': ' + colour : ''}</legend><div className="variant-options">{colours.map(value => {
