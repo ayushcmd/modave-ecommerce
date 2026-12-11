@@ -13,59 +13,59 @@ export const products: Product[] = [
     "variants": [
       {
         "size": "S",
-        "colour": "Charcoal",
-        "hex": "#292b30",
+        "colour": "Black",
+        "hex": "#252525",
         "stock": 0,
-        "image": "/images/products/essential-tee-1.svg"
+        "image": "https://images.pexels.com/photos/8532638/pexels-photo-8532638.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
-        "colour": "Charcoal",
-        "hex": "#292b30",
+        "colour": "Black",
+        "hex": "#252525",
         "stock": 3,
-        "image": "/images/products/essential-tee-1.svg"
+        "image": "https://images.pexels.com/photos/8532638/pexels-photo-8532638.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
-        "colour": "Charcoal",
-        "hex": "#292b30",
+        "colour": "Black",
+        "hex": "#252525",
         "stock": 4,
-        "image": "/images/products/essential-tee-1.svg"
+        "image": "https://images.pexels.com/photos/8532638/pexels-photo-8532638.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "XL",
-        "colour": "Charcoal",
-        "hex": "#292b30",
+        "colour": "Black",
+        "hex": "#252525",
         "stock": 5,
-        "image": "/images/products/essential-tee-1.svg"
+        "image": "https://images.pexels.com/photos/8532638/pexels-photo-8532638.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "S",
-        "colour": "Ivory",
-        "hex": "#e1d6bf",
+        "colour": "White",
+        "hex": "#f3f2ee",
         "stock": 3,
-        "image": "/images/products/essential-tee-2.svg"
+        "image": "https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
-        "colour": "Ivory",
-        "hex": "#e1d6bf",
+        "colour": "White",
+        "hex": "#f3f2ee",
         "stock": 4,
-        "image": "/images/products/essential-tee-2.svg"
+        "image": "https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
-        "colour": "Ivory",
-        "hex": "#e1d6bf",
+        "colour": "White",
+        "hex": "#f3f2ee",
         "stock": 5,
-        "image": "/images/products/essential-tee-2.svg"
+        "image": "https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "XL",
-        "colour": "Ivory",
-        "hex": "#e1d6bf",
+        "colour": "White",
+        "hex": "#f3f2ee",
         "stock": 6,
-        "image": "/images/products/essential-tee-2.svg"
+        "image": "https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   },
@@ -81,56 +81,56 @@ export const products: Product[] = [
         "colour": "Olive",
         "hex": "#68705a",
         "stock": 3,
-        "image": "/images/products/everyday-overshirt-1.svg"
+        "image": "https://images.pexels.com/photos/16166719/pexels-photo-16166719.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
         "colour": "Olive",
         "hex": "#68705a",
         "stock": 4,
-        "image": "/images/products/everyday-overshirt-1.svg"
+        "image": "https://images.pexels.com/photos/16166719/pexels-photo-16166719.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
         "colour": "Olive",
         "hex": "#68705a",
         "stock": 5,
-        "image": "/images/products/everyday-overshirt-1.svg"
+        "image": "https://images.pexels.com/photos/16166719/pexels-photo-16166719.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "XL",
         "colour": "Olive",
         "hex": "#68705a",
         "stock": 6,
-        "image": "/images/products/everyday-overshirt-1.svg"
+        "image": "https://images.pexels.com/photos/16166719/pexels-photo-16166719.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "S",
         "colour": "Sand",
         "hex": "#b49c80",
         "stock": 4,
-        "image": "/images/products/everyday-overshirt-2.svg"
+        "image": "https://images.pexels.com/photos/7745318/pexels-photo-7745318.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "M",
         "colour": "Sand",
         "hex": "#b49c80",
         "stock": 5,
-        "image": "/images/products/everyday-overshirt-2.svg"
+        "image": "https://images.pexels.com/photos/7745318/pexels-photo-7745318.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "L",
         "colour": "Sand",
         "hex": "#b49c80",
         "stock": 6,
-        "image": "/images/products/everyday-overshirt-2.svg"
+        "image": "https://images.pexels.com/photos/7745318/pexels-photo-7745318.jpeg?auto=compress&cs=tinysrgb&w=1000"
       },
       {
         "size": "XL",
         "colour": "Sand",
         "hex": "#b49c80",
         "stock": 0,
-        "image": "/images/products/everyday-overshirt-2.svg"
+        "image": "https://images.pexels.com/photos/7745318/pexels-photo-7745318.jpeg?auto=compress&cs=tinysrgb&w=1000"
       }
     ]
   },
