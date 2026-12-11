@@ -144,7 +144,7 @@ Tests require MongoDB on port 27017 and use only the isolated `modave_test` data
 modave/
 ├── api/index.ts                 # Vercel API entry
 ├── client/
-│   ├── public/                  # Favicon, collection photos and remaining product SVGs
+│   ├── public/                  # Favicon, collection photos and unused legacy SVGs
 │   ├── src/
 │   │   ├── components/          # Layout and hero
 │   │   ├── context/             # Authentication and theme
@@ -188,7 +188,7 @@ Generated files, dependencies, private environments and local database storage a
 | --- | --- |
 | Storefront | Responsive homepage, four collection links, brand story and branded 404 |
 | Catalogue | Eight sample products across Men, Women, Kids and Accessories, category filtering and search |
-| Product details | INR prices, descriptions, Men, Women and Accessories stock photography and local SVG illustrations for Kids, colour/size combinations and sample stock checks |
+| Product details | INR prices, descriptions, stock photography across all four categories, colour/size combinations and sample stock checks |
 | Navigation and theme | Category section links, mobile menu and persistent light/dark preference |
 | Registration and login | Real API integration, normalized emails, duplicate prevention and session restoration |
 | Input validation | Client form checks and strict server schemas, including password confirmation |
@@ -204,11 +204,13 @@ On 11 December 2026, lint, type checking and the production build passed, and te
 
 The hero adapts the owner's PortfolioStore99 shader and styles. Collection photographs are used under the [Unsplash License](https://unsplash.com/license): [Ethan Hasenfratz](https://unsplash.com/photos/a-man-wearing-a-jacket-mgI2mkvUxEQ), [Artem Artemov](https://unsplash.com/photos/a-person-wearing-a-garment-6FRQpPxqF-o), [Yujia Tang](https://unsplash.com/photos/boy-in-white-t-shirt-and-blue-shorts-standing-on-seashore-during-daytime--CUg2tKMHV4) and [Mobina Ghazazani](https://unsplash.com/photos/a-black-leather-bag-on-a-yellow-background-lnbuoKz2GlM).
 
-Accessory product imagery uses representative stock photographs under the [Pexels License](https://www.pexels.com/license/), not photographs of verified MODAVÉ inventory: [Black bag](https://www.pexels.com/photo/stylish-black-leather-crossbody-bag-on-hay-32498610/), [Tan bag](https://www.pexels.com/photo/bag-with-belt-on-white-background-22432989/), [Black sunglasses](https://www.pexels.com/photo/grayscale-photo-of-a-sunglasses-on-a-white-surface-8360305/), [Tortoiseshell sunglasses](https://www.pexels.com/photo/stylish-tortoiseshell-sunglasses-on-beige-background-29538708/). Photos are served by the Pexels CDN and require an internet connection; Kids currently uses original SVG illustrations. Prices and stock remain sample data.
+Accessory product imagery uses representative stock photographs under the [Pexels License](https://www.pexels.com/license/), not photographs of verified MODAVÉ inventory: [Black bag](https://www.pexels.com/photo/stylish-black-leather-crossbody-bag-on-hay-32498610/), [Tan bag](https://www.pexels.com/photo/bag-with-belt-on-white-background-22432989/), [Black sunglasses](https://www.pexels.com/photo/grayscale-photo-of-a-sunglasses-on-a-white-surface-8360305/), [Tortoiseshell sunglasses](https://www.pexels.com/photo/stylish-tortoiseshell-sunglasses-on-beige-background-29538708/). Photos are served by the Pexels CDN and require an internet connection; all catalogue variant images now use stock photography. Prices and stock remain sample data.
 
 Men's product imagery uses representative Pexels stock photography (not verified MODAVÉ inventory): [Black tee](https://www.pexels.com/photo/a-black-shirt-hanging-on-the-wall-8532638/), [White tee](https://www.pexels.com/photo/white-t-shirt-hanging-on-a-rack-11671964/), [Olive overshirt](https://www.pexels.com/photo/man-walking-in-olive-over-over-shirt-16166719/), [Beige overshirt](https://www.pexels.com/photo/person-in-brown-button-up-long-sleeve-shirt-7745318/). The tee colours are Black and White to reflect the photographs. Overshirt images illustrate the style and colour rather than guaranteeing identical garment construction.
 
 Women's product imagery uses representative [Pexels](https://www.pexels.com/license/) fashion photography: [Sand blazer (Mizuno K)](https://www.pexels.com/photo/woman-wearing-clothes-12911882/), [Black blazer (cottonbro studio)](https://www.pexels.com/photo/photo-of-woman-wearing-black-blazer-3917671/), [Black dress](https://www.pexels.com/photo/a-woman-in-a-black-dress-7466265/), [Rust dress](https://www.pexels.com/photo/portrait-of-beautiful-woman-wearing-red-elegant-dress-12569274/). These are style and colour references, not verified photographs of identical garments or actual MODAVÉ inventory.
+
+Kids' imagery uses representative Pexels stock photography: [Green hoodie](https://www.pexels.com/photo/boy-walking-on-road-1858058/), [Lavender hoodie](https://www.pexels.com/photo/young-girl-in-lavender-hoodie-with-cat-print-35804457/), [Blue jogging pants](https://www.pexels.com/photo/a-boy-in-blue-hoodie-jacket-and-blue-jogging-pants-6093535/), [Beige casual pants](https://www.pexels.com/photo/a-young-boy-in-white-long-sleeves-sitting-on-the-bed-8654764/). Colour labels and the casual pants description reflect these references. Photographs illustrate clothing styles, not verified inventory or endorsement by the models. All eight catalogue products now use externally hosted representative photographs; actual delivery and availability remain unverified sample data.
 
 ## Known Limitations
 
