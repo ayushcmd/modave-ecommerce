@@ -1,0 +1,452 @@
+// Sample catalogue, intentionally independent of the account database.
+export const categories = ['Men', 'Women', 'Kids', 'Accessories'] as const;
+export type Category = typeof categories[number];
+export type Variant = { size: string; colour: string; hex: string; stock: number; image: string };
+export type Product = { id: string; name: string; category: Category; price: number; description: string; variants: Variant[] };
+export const products: Product[] = [
+  {
+    "id": "essential-tee",
+    "name": "Essential cotton tee",
+    "category": "Men",
+    "price": 699,
+    "description": "A relaxed crew-neck tee with a clean silhouette, designed for everyday layering.",
+    "variants": [
+      {
+        "size": "S",
+        "colour": "Charcoal",
+        "hex": "#292b30",
+        "stock": 0,
+        "image": "/images/products/essential-tee-1.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Charcoal",
+        "hex": "#292b30",
+        "stock": 3,
+        "image": "/images/products/essential-tee-1.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Charcoal",
+        "hex": "#292b30",
+        "stock": 4,
+        "image": "/images/products/essential-tee-1.svg"
+      },
+      {
+        "size": "XL",
+        "colour": "Charcoal",
+        "hex": "#292b30",
+        "stock": 5,
+        "image": "/images/products/essential-tee-1.svg"
+      },
+      {
+        "size": "S",
+        "colour": "Ivory",
+        "hex": "#e1d6bf",
+        "stock": 3,
+        "image": "/images/products/essential-tee-2.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Ivory",
+        "hex": "#e1d6bf",
+        "stock": 4,
+        "image": "/images/products/essential-tee-2.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Ivory",
+        "hex": "#e1d6bf",
+        "stock": 5,
+        "image": "/images/products/essential-tee-2.svg"
+      },
+      {
+        "size": "XL",
+        "colour": "Ivory",
+        "hex": "#e1d6bf",
+        "stock": 6,
+        "image": "/images/products/essential-tee-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "everyday-overshirt",
+    "name": "Everyday overshirt",
+    "category": "Men",
+    "price": 1499,
+    "description": "A structured button-front overshirt with a relaxed fit for easy styling.",
+    "variants": [
+      {
+        "size": "S",
+        "colour": "Olive",
+        "hex": "#68705a",
+        "stock": 3,
+        "image": "/images/products/everyday-overshirt-1.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Olive",
+        "hex": "#68705a",
+        "stock": 4,
+        "image": "/images/products/everyday-overshirt-1.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Olive",
+        "hex": "#68705a",
+        "stock": 5,
+        "image": "/images/products/everyday-overshirt-1.svg"
+      },
+      {
+        "size": "XL",
+        "colour": "Olive",
+        "hex": "#68705a",
+        "stock": 6,
+        "image": "/images/products/everyday-overshirt-1.svg"
+      },
+      {
+        "size": "S",
+        "colour": "Sand",
+        "hex": "#b49c80",
+        "stock": 4,
+        "image": "/images/products/everyday-overshirt-2.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Sand",
+        "hex": "#b49c80",
+        "stock": 5,
+        "image": "/images/products/everyday-overshirt-2.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Sand",
+        "hex": "#b49c80",
+        "stock": 6,
+        "image": "/images/products/everyday-overshirt-2.svg"
+      },
+      {
+        "size": "XL",
+        "colour": "Sand",
+        "hex": "#b49c80",
+        "stock": 0,
+        "image": "/images/products/everyday-overshirt-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "studio-blazer",
+    "name": "Studio tailored blazer",
+    "category": "Women",
+    "price": 2499,
+    "description": "A softly structured blazer with clean lapels and an easy, polished silhouette.",
+    "variants": [
+      {
+        "size": "XS",
+        "colour": "Sand",
+        "hex": "#bd9f7d",
+        "stock": 4,
+        "image": "/images/products/studio-blazer-1.svg"
+      },
+      {
+        "size": "S",
+        "colour": "Sand",
+        "hex": "#bd9f7d",
+        "stock": 5,
+        "image": "/images/products/studio-blazer-1.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Sand",
+        "hex": "#bd9f7d",
+        "stock": 6,
+        "image": "/images/products/studio-blazer-1.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Sand",
+        "hex": "#bd9f7d",
+        "stock": 0,
+        "image": "/images/products/studio-blazer-1.svg"
+      },
+      {
+        "size": "XS",
+        "colour": "Black",
+        "hex": "#25262b",
+        "stock": 5,
+        "image": "/images/products/studio-blazer-2.svg"
+      },
+      {
+        "size": "S",
+        "colour": "Black",
+        "hex": "#25262b",
+        "stock": 6,
+        "image": "/images/products/studio-blazer-2.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Black",
+        "hex": "#25262b",
+        "stock": 0,
+        "image": "/images/products/studio-blazer-2.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Black",
+        "hex": "#25262b",
+        "stock": 2,
+        "image": "/images/products/studio-blazer-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "midi-dress",
+    "name": "Flow midi dress",
+    "category": "Women",
+    "price": 1799,
+    "description": "A flowing midi silhouette with a defined waist, made for versatile day-to-evening styling.",
+    "variants": [
+      {
+        "size": "XS",
+        "colour": "Black",
+        "hex": "#24262b",
+        "stock": 5,
+        "image": "/images/products/midi-dress-1.svg"
+      },
+      {
+        "size": "S",
+        "colour": "Black",
+        "hex": "#24262b",
+        "stock": 6,
+        "image": "/images/products/midi-dress-1.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Black",
+        "hex": "#24262b",
+        "stock": 0,
+        "image": "/images/products/midi-dress-1.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Black",
+        "hex": "#24262b",
+        "stock": 2,
+        "image": "/images/products/midi-dress-1.svg"
+      },
+      {
+        "size": "XS",
+        "colour": "Rust",
+        "hex": "#a84a31",
+        "stock": 6,
+        "image": "/images/products/midi-dress-2.svg"
+      },
+      {
+        "size": "S",
+        "colour": "Rust",
+        "hex": "#a84a31",
+        "stock": 0,
+        "image": "/images/products/midi-dress-2.svg"
+      },
+      {
+        "size": "M",
+        "colour": "Rust",
+        "hex": "#a84a31",
+        "stock": 2,
+        "image": "/images/products/midi-dress-2.svg"
+      },
+      {
+        "size": "L",
+        "colour": "Rust",
+        "hex": "#a84a31",
+        "stock": 3,
+        "image": "/images/products/midi-dress-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "playday-hoodie",
+    "name": "Playday hoodie",
+    "category": "Kids",
+    "price": 899,
+    "description": "An easy pullover hoodie with a roomy front pocket for everyday adventures.",
+    "variants": [
+      {
+        "size": "4–5 Y",
+        "colour": "Sage",
+        "hex": "#87a28d",
+        "stock": 6,
+        "image": "/images/products/playday-hoodie-1.svg"
+      },
+      {
+        "size": "6–7 Y",
+        "colour": "Sage",
+        "hex": "#87a28d",
+        "stock": 0,
+        "image": "/images/products/playday-hoodie-1.svg"
+      },
+      {
+        "size": "8–9 Y",
+        "colour": "Sage",
+        "hex": "#87a28d",
+        "stock": 2,
+        "image": "/images/products/playday-hoodie-1.svg"
+      },
+      {
+        "size": "10–11 Y",
+        "colour": "Sage",
+        "hex": "#87a28d",
+        "stock": 3,
+        "image": "/images/products/playday-hoodie-1.svg"
+      },
+      {
+        "size": "4–5 Y",
+        "colour": "Lilac",
+        "hex": "#a49bc3",
+        "stock": 0,
+        "image": "/images/products/playday-hoodie-2.svg"
+      },
+      {
+        "size": "6–7 Y",
+        "colour": "Lilac",
+        "hex": "#a49bc3",
+        "stock": 2,
+        "image": "/images/products/playday-hoodie-2.svg"
+      },
+      {
+        "size": "8–9 Y",
+        "colour": "Lilac",
+        "hex": "#a49bc3",
+        "stock": 3,
+        "image": "/images/products/playday-hoodie-2.svg"
+      },
+      {
+        "size": "10–11 Y",
+        "colour": "Lilac",
+        "hex": "#a49bc3",
+        "stock": 4,
+        "image": "/images/products/playday-hoodie-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "weekend-joggers",
+    "name": "Weekend joggers",
+    "category": "Kids",
+    "price": 799,
+    "description": "Relaxed joggers with a tapered leg and an elasticated waistband.",
+    "variants": [
+      {
+        "size": "4–5 Y",
+        "colour": "Navy",
+        "hex": "#384965",
+        "stock": 0,
+        "image": "/images/products/weekend-joggers-1.svg"
+      },
+      {
+        "size": "6–7 Y",
+        "colour": "Navy",
+        "hex": "#384965",
+        "stock": 2,
+        "image": "/images/products/weekend-joggers-1.svg"
+      },
+      {
+        "size": "8–9 Y",
+        "colour": "Navy",
+        "hex": "#384965",
+        "stock": 3,
+        "image": "/images/products/weekend-joggers-1.svg"
+      },
+      {
+        "size": "10–11 Y",
+        "colour": "Navy",
+        "hex": "#384965",
+        "stock": 4,
+        "image": "/images/products/weekend-joggers-1.svg"
+      },
+      {
+        "size": "4–5 Y",
+        "colour": "Oat",
+        "hex": "#c7b79d",
+        "stock": 2,
+        "image": "/images/products/weekend-joggers-2.svg"
+      },
+      {
+        "size": "6–7 Y",
+        "colour": "Oat",
+        "hex": "#c7b79d",
+        "stock": 3,
+        "image": "/images/products/weekend-joggers-2.svg"
+      },
+      {
+        "size": "8–9 Y",
+        "colour": "Oat",
+        "hex": "#c7b79d",
+        "stock": 4,
+        "image": "/images/products/weekend-joggers-2.svg"
+      },
+      {
+        "size": "10–11 Y",
+        "colour": "Oat",
+        "hex": "#c7b79d",
+        "stock": 5,
+        "image": "/images/products/weekend-joggers-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "city-crossbody",
+    "name": "City crossbody bag",
+    "category": "Accessories",
+    "price": 1299,
+    "description": "A compact everyday crossbody with a simple flap and adjustable strap.",
+    "variants": [
+      {
+        "size": "One size",
+        "colour": "Black",
+        "hex": "#28292e",
+        "stock": 2,
+        "image": "/images/products/city-crossbody-1.svg"
+      },
+      {
+        "size": "One size",
+        "colour": "Tan",
+        "hex": "#aa7753",
+        "stock": 3,
+        "image": "/images/products/city-crossbody-2.svg"
+      }
+    ]
+  },
+  {
+    "id": "frame-sunglasses",
+    "name": "Frame sunglasses",
+    "category": "Accessories",
+    "price": 599,
+    "description": "A clean, softly squared frame for a modern finishing touch.",
+    "variants": [
+      {
+        "size": "One size",
+        "colour": "Black",
+        "hex": "#28292e",
+        "stock": 0,
+        "image": "/images/products/frame-sunglasses-1.svg"
+      },
+      {
+        "size": "One size",
+        "colour": "Tortoise",
+        "hex": "#80513b",
+        "stock": 0,
+        "image": "/images/products/frame-sunglasses-2.svg"
+      }
+    ]
+  }
+];
+export const priceLabel = (price: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price);
+export const inStock = (product: Product) => product.variants.some(variant => variant.stock > 0);
+export function filterProducts(category: string, query: string) {
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return products.filter(product => (!category || product.category === category) && terms.every(term => [product.name, product.description, product.category, ...product.variants.map(variant => variant.colour)].join(' ').toLowerCase().includes(term)));
+}
+export function findVariant(product: Product, colour: string, size: string) {
+  return product.variants.find(variant => variant.colour === colour && variant.size === size && variant.stock > 0);
+}
