@@ -87,7 +87,8 @@ export function createApp() {
     res.json({ ok: true, data: { user: toPublicUser(user) } });
   }));
   app.use('/api', (_req, res) => res.status(404).json({ ok: false, error: 'Endpoint not found.' }));
-  const errors: ErrorRequestHandler = (error, _req, res) => {
+  const errors: ErrorRequestHandler = (error, _req, res, next) => {
+    if (res.headersSent) { next(error); return; }
     if (error?.code === 11000) { res.status(409).json({ ok: false, error: 'An account with this email already exists.' }); return; }
     if (error?.type === 'entity.too.large') { res.status(400).json({ ok: false, error: 'Request is too large.' }); return; }
     console.error('Request failed:', error?.name || 'UnknownError');

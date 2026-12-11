@@ -12,3 +12,6 @@ coverage/
 .vscode/
 .local-mongo/
 *.tsbuildinfo
+.vercel/
+
+.vercel

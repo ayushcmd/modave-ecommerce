@@ -94,6 +94,12 @@ npm audit
 
 The test suite uses only `mongodb://127.0.0.1:27017/modave_test`, checks the database name before connecting, and deletes only test user records. Never point tests at a development or production database.
 
+## Vercel deployment
+
+The project includes `vercel.json` for the Vite storefront and `api/index.ts` for the API. Deploy from the repository root with `vercel --prod`. Browser routes fall back to `index.html`; API routes run in a Node.js function.
+
+The storefront can deploy before the hosted database is available. Until production `MONGODB_URI` and `SESSION_SECRET` are configured, account operations return HTTP 503 and do not simulate authentication. Add a MongoDB Atlas URI and a newly generated random session secret to the Vercel production environment, then redeploy to enable accounts. Never use the local `127.0.0.1` MongoDB URI on Vercel.
+
 ## Current limits
 
 The collection cards are previews. Search, shopping bags, checkout, payments, orders, and product browsing are not implemented. They are intentionally absent from navigation. The WebGL hero falls back to the CSS mesh when WebGL2 is unavailable.
