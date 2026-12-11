@@ -2,13 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import { categories, filterProducts, findVariant, inStock, priceLabel, products, type Product } from '../data/catalogue';
+import { ProductImage } from '../components/ProductImage';
+import { useCart } from '../context/CartContext';
+import { cartKey } from '../data/cart';
 import '../styles/catalogue.css';
 
-function ProductImage({ src, alt, lazy = false }: { src: string; alt: string; lazy?: boolean }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return <div className="product-photo-unavailable" role="img" aria-label={alt + ' — image unavailable'}>Image unavailable</div>;
-  return <img src={src} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" onError={() => setFailed(true)}/>;
-}
 
 export function Catalogue() {
   const [params, setParams] = useSearchParams();
@@ -51,6 +49,11 @@ function ProductSelection({ product }: { product: Product }) {
   const [size, setSize] = useState('');
   const [previewColour, setPreviewColour] = useState('');
   const chosen = findVariant(product, colour, size);
+  const { items, addItem } = useCart();
+  const [bagMessage, setBagMessage] = useState('');
+  const selection = { productId: product.id, colour, size };
+  const bagQuantity = items.find(item => cartKey(item) === cartKey(selection))?.quantity ?? 0;
+  const canAdd = Boolean(chosen && bagQuantity < chosen.stock);
   const image = product.variants.find(item => item.colour === (colour || previewColour)) || product.variants[0];
   return <section className="section-wrap catalogue-page">
     <Link className="catalogue-back" to={'/products?category=' + encodeURIComponent(product.category)}><ArrowLeft size={18}/> Back to {product.category}</Link>
@@ -61,10 +64,12 @@ function ProductSelection({ product }: { product: Product }) {
         <fieldset className="variant-field"><legend>Colour{colour ? ': ' + colour : ''}</legend><div className="variant-options">{colours.map(value => {
           const variant = product.variants.find(item => item.colour === value)!;
           const available = product.variants.some(item => item.colour === value && item.stock > 0);
-          return <button type="button" key={value} aria-pressed={colour === value} disabled={!available} onClick={() => { setColour(value); setSize(''); }}><span className="colour-swatch" style={{ backgroundColor: variant.hex }} aria-hidden="true"/>{value}</button>;
+          return <button type="button" key={value} aria-pressed={colour === value} disabled={!available} onClick={() => { setColour(value); setSize(''); setBagMessage(''); }}><span className="colour-swatch" style={{ backgroundColor: variant.hex }} aria-hidden="true"/>{value}</button>;
         })}</div></fieldset>
-        <fieldset className="variant-field"><legend>Size{size ? ': ' + size : ''}</legend><div className="variant-options">{sizes.map(value => <button type="button" key={value} aria-pressed={size === value} disabled={!colour || !findVariant(product, colour, value)} onClick={() => setSize(value)}>{value}</button>)}</div></fieldset>
+        <fieldset className="variant-field"><legend>Size{size ? ': ' + size : ''}</legend><div className="variant-options">{sizes.map(value => <button type="button" key={value} aria-pressed={size === value} disabled={!colour || !findVariant(product, colour, value)} onClick={() => { setSize(value); setBagMessage(''); }}>{value}</button>)}</div></fieldset>
         <div className="selection-status" role="status">{!inStock(product) ? 'Currently sold out.' : chosen ? 'In stock — ' + chosen.stock + ' available in ' + chosen.colour + ', ' + chosen.size + '.' : !colour ? 'Choose an available colour to see sizes.' : 'Select an available size.'}</div>
+        <div className="bag-add-actions"><button className="button button-primary full-width" type="button" disabled={!canAdd} onClick={() => setBagMessage(addItem(selection) ? 'Added to your bag.' : 'This selection is unavailable or the maximum quantity is already in your bag.')}>{!inStock(product) ? 'Sold out' : chosen && !canAdd ? 'Maximum quantity in bag' : 'Add to Bag'}</button><Link className="bag-view-link" to="/cart">View shopping bag</Link></div>
+        {bagMessage && <p className="bag-feedback" role="status">{bagMessage}</p>}
       </div>
     </div>
   </section>;
