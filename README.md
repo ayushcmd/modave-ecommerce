@@ -192,7 +192,7 @@ Generated files, dependencies, private environments and local database storage a
 
 The browser routes are `/`, `/register`, `/login` and `/profile`. The API provides health, CSRF, registration, login, logout, current-user and profile endpoints. Profile authorization uses the session's user ID.
 
-On 11 December 2026, lint, type checking and the production build passed, and four local API integration tests passed. These tests cover registration, login, hashing, profile persistence, authorization, CSRF and logout. This is recorded local verification, not confirmation of production account availability.
+On 11 December 2026, lint, type checking and the production build passed, and ten local API integration tests passed. Browser checks also verified signup, login, refresh persistence, profile updates, logout and expired-session handling. See the [verification report](docs/verification.md) for scope and remaining limits. This is local verification, not confirmation of production account availability.
 
 The hero adapts the owner's PortfolioStore99 shader and styles. Collection photographs are used under the [Unsplash License](https://unsplash.com/license): [Ethan Hasenfratz](https://unsplash.com/photos/a-man-wearing-a-jacket-mgI2mkvUxEQ), [Artem Artemov](https://unsplash.com/photos/a-person-wearing-a-garment-6FRQpPxqF-o), [Yujia Tang](https://unsplash.com/photos/boy-in-white-t-shirt-and-blue-shorts-standing-on-seashore-during-daytime--CUg2tKMHV4) and [Mobina Ghazazani](https://unsplash.com/photos/a-black-leather-bag-on-a-yellow-background-lnbuoKz2GlM).
 
@@ -200,6 +200,6 @@ The hero adapts the owner's PortfolioStore99 shader and styles. Collection photo
 
 - **Production accounts:** Hosted MongoDB and session configuration are pending. Registration, login and profile updates are not operational on the deployed storefront. The Vercel API returns 503 for unavailable account services and health; guest session restoration returns 401.
 - **Shopping functionality:** Product catalogue, category filtering, search, product details, size/colour selection, stock validation, cart, checkout, payments, order confirmation and order history are not implemented. Category links scroll to editorial previews.
-- **Account lifecycle:** Email verification, password reset, social login and account deletion are absent. Automatic client cleanup after every expired-session response is incomplete.
-- **Coverage and accessibility:** Automated tests cover API scenarios, not complete browser flows. The WebGL animation does not yet honor reduced-motion preferences; accessibility has not been fully audited.
+- **Account lifecycle:** Email verification, password reset, social login and account deletion are absent.
+- **Coverage and accessibility:** Automated tests cover API scenarios; browser flows were checked manually through automation but have no committed browser test suite. Reduced motion uses the CSS hero fallback; accessibility has not been fully audited.
 - **Production hardening:** Rate limits use process memory and are not shared across Vercel instances. The root TypeScript build covers the workspaces; Vercel compiles the API entry separately.

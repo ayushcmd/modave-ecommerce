@@ -7,6 +7,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => { if (user) setError(null); }, [user]);
+  useEffect(() => {
+    const expired = () => { setUser(null); setError('Your session has expired. Please log in again.'); };
+    window.addEventListener('modave:session-expired', expired);
+    return () => window.removeEventListener('modave:session-expired', expired);
+  }, []);
   useEffect(() => { let active = true; api.me().then(({ user }) => { if (active) setUser(user); }).catch((error: ApiError) => { if (active && error.status !== 401) setError(error.message); }).finally(() => { if (active) setLoading(false); }); return () => { active = false; }; }, []);
   const logout = async () => { await api.logout(); setUser(null); };
   return <AuthContext.Provider value={{ user, loading, error, setUser, logout }}>{children}</AuthContext.Provider>;

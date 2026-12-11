@@ -1,13 +1,15 @@
 import { beforeAll, afterAll, beforeEach, describe, expect, it } from 'vitest';
 import mongoose from 'mongoose';
 import request from 'supertest';
+import crypto from 'node:crypto';
 
 process.env.NODE_ENV = 'test';
 process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/modave_test';
-process.env.SESSION_SECRET = 'test-only-secret-value-at-least-32-characters-long';
+process.env.SESSION_SECRET = crypto.randomBytes(48).toString('hex');
 process.env.CLIENT_ORIGIN = 'http://localhost:5173';
 const { createApp } = await import('../src/app.js');
 const { User } = await import('../src/models/User.js');
+const { config } = await import('../src/config.js');
 const app = createApp();
 const account = { fullName: 'Ada Test', email: 'ada@example.com', password: 'correct-horse-123', confirmPassword: 'correct-horse-123' };
 
@@ -48,7 +50,7 @@ describe('customer API', () => {
     await agent.post('/api/auth/register').set('x-csrf-token', token).send(account).expect(201);
     const second = request.agent(app); const secondToken = await csrf(second);
     await second.post('/api/auth/register').set('x-csrf-token', secondToken).send(account).expect(409);
-    await second.post('/api/auth/login').set('x-csrf-token', secondToken).send({ email: account.email, password: 'wrong' }).expect(401);
+    await second.post('/api/auth/login').set('x-csrf-token', secondToken).send({ email: account.email, password: 'wrong-password' }).expect(401);
     await second.get('/api/users/profile').expect(401);
     await second.patch('/api/users/profile').set('x-csrf-token', secondToken).send({ fullName: 'Hacker', phone: '', address: {}, userId: 'anything' }).expect(401);
   });
@@ -69,5 +71,59 @@ describe('customer API', () => {
     expect(login.body.data.user.email).toBe(account.email);
     await customer.post('/api/auth/logout').expect(403);
     await customer.get('/api/auth/me').expect(200);
+  });
+  it('validates email, confirmation, password byte limits, and typed input', async () => {
+    const agent = request.agent(app); const token = await csrf(agent);
+    for (const change of [{ email: 'invalid' }, { confirmPassword: 'different' }, { password: 'é'.repeat(37) }, { email: { $ne: null } }, { role: 'admin' }]) {
+      await agent.post('/api/auth/register').set('x-csrf-token', token).send({ ...account, ...change }).expect(400);
+    }
+    await agent.post('/api/auth/login').set('x-csrf-token', token).send({ email: account.email, password: 'x'.repeat(73) }).expect(400);
+    await agent.post('/api/auth/login').set('x-csrf-token', token).send({ email: account.email, password: 'é'.repeat(37) }).expect(400);
+  });
+  it('rejects malformed JSON and non-ASCII CSRF tokens without server errors', async () => {
+    const agent = request.agent(app); await csrf(agent);
+    await agent.post('/api/auth/login').set('Content-Type', 'application/json').send('{bad').expect(400);
+    await agent.post('/api/auth/login').set('x-csrf-token', 'é'.repeat(64)).send({ email: account.email, password: account.password }).expect(403);
+    await agent.post('/api/auth/login').set('x-csrf-token', 'a'.repeat(64)).send({ email: account.email, password: account.password }).expect(403);
+  });
+  it('rotates sessions, protects cookies, and rejects the old cookie after logout', async () => {
+    const agent = request.agent(app); const token = await csrf(agent);
+    const result = await agent.post('/api/auth/register').set('x-csrf-token', token).send(account).expect(201);
+    const cookie = result.headers['set-cookie'][0];
+    expect(cookie).toContain('HttpOnly'); expect(cookie).toContain('SameSite=Lax');
+    expect(cookie).toContain('Expires=');
+    expect(result.headers['cache-control']).toBe('no-store');
+    expect((await User.findOne({ email: account.email }))?.passwordHash).toBeUndefined();
+    await agent.patch('/api/users/profile').set('x-csrf-token', token).send({}).expect(403);
+    await agent.post('/api/auth/logout').set('x-csrf-token', result.body.data.csrfToken).expect(200);
+    await request(app).get('/api/users/profile').set('Cookie', cookie.split(';')[0]).expect(401);
+  });
+  it('persists profile edits in MongoDB and rejects invalid phone and address', async () => {
+    const agent = request.agent(app); const token = await csrf(agent);
+    const result = await agent.post('/api/auth/register').set('x-csrf-token', token).send(account).expect(201);
+    const profile = { fullName: 'Audited Customer', phone: '+91 9876543210', address: { line: 'Test address', city: 'Delhi', state: 'Delhi', pinCode: '110001', country: 'India' } };
+    await agent.patch('/api/users/profile').set('x-csrf-token', result.body.data.csrfToken).send({ ...profile, phone: 'invalid' }).expect(400);
+    await agent.patch('/api/users/profile').set('x-csrf-token', result.body.data.csrfToken).send({ ...profile, address: { ...profile.address, pinCode: '1'.repeat(21) } }).expect(400);
+    await agent.patch('/api/users/profile').set('x-csrf-token', result.body.data.csrfToken).send(profile).expect(200);
+    const stored = await User.findById(result.body.data.user.id).lean();
+    expect(stored?.fullName).toBe(profile.fullName); expect(stored?.address?.city).toBe('Delhi');
+  });
+  it('uses Secure cookies behind the production HTTPS proxy', async () => {
+    config.NODE_ENV = 'production';
+    try {
+      const production = createApp();
+      const response = await request(production).get('/api/auth/csrf').set('X-Forwarded-Proto', 'https').expect(200);
+      expect(response.headers['set-cookie'][0]).toContain('Secure');
+      expect(response.headers['set-cookie'][0]).toContain('HttpOnly');
+      expect(response.headers['set-cookie'][0]).toContain('SameSite=Lax');
+    } finally { config.NODE_ENV = 'test'; }
+  });
+  it('rate limits repeated authentication attempts with JSON feedback', async () => {
+    const limited = createApp(); const agent = request.agent(limited); const token = await csrf(agent);
+    for (let attempt = 0; attempt < 20; attempt++) {
+      await agent.post('/api/auth/login').set('x-csrf-token', token).send({ email: 'missing@example.com', password: 'invalid-password' }).expect(401);
+    }
+    const response = await agent.post('/api/auth/login').set('x-csrf-token', token).send({ email: 'missing@example.com', password: 'invalid-password' }).expect(429);
+    expect(response.body.error).toBe('Too many attempts. Please try again later.');
   });
 });

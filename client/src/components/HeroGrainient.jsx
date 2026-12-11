@@ -76,7 +76,7 @@ void mainImage(out vec4 o, vec2 C){
   float v1 = -0.3 - b - s;
   vec3 layer1 = mix(colDark, colOrg, S(edge0, edge1, blendX));
   vec3 layer2 = mix(colOrg, colLav, S(edge0, edge1, blendX));
-  vec3 col = mix(layer1, layer2, S(v0, v1, tuv.y));
+  vec3 col = mix(layer1, layer2, 1.0 - S(v1, v0, tuv.y));
 
   vec2 grainUv = uv * max(uGrainScale, 0.001);
   if (uGrainAnimated > 0.5) { grainUv += vec2(iTime * 0.05); }
@@ -129,6 +129,8 @@ export default function HeroGrainient() {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
+    // The exact CSS mesh remains visible without running animation.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let gl;
     try {
@@ -242,12 +244,10 @@ export default function HeroGrainient() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.floor(rect.width * dpr));
       const h = Math.max(1, Math.floor(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-        gl.uniform2f(uRes, w, h);
-      }
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
     };
 
     const ro = new ResizeObserver(resize);
@@ -301,6 +301,10 @@ export default function HeroGrainient() {
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisChange);
+      gl.deleteBuffer(buf);
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
     };
   }, []);
 

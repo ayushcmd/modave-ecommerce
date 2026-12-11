@@ -5,22 +5,23 @@ import { api, ApiError } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
-  const { user, setUser } = useAuth();
+  const { user, loading, setUser } = useAuth();
   const navigate = useNavigate();
   const [fullName, setFullName] = useState(''); const [email, setEmail] = useState('');
   const [password, setPassword] = useState(''); const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false); const [busy, setBusy] = useState(false);
   const [error, setError] = useState(''); const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  if (loading) return <div className="page-loading">Loading your account…</div>;
   if (user) return <Navigate to="/profile" replace/>;
   const submit = async (event: FormEvent) => {
     event.preventDefault(); if (busy) return;
     setError(''); setFieldErrors({});
-    if (mode === 'register') {
+    {
       const errors: Record<string, string[]> = {};
-      if (fullName.trim().length < 2) errors.fullName = ['Enter your full name.'];
-      if (!/^\S+@\S+\.\S+$/.test(email.trim())) errors.email = ['Enter a valid email address.'];
+      if (mode === 'register' && (fullName.trim().length < 2 || fullName.trim().length > 80)) errors.fullName = ['Enter your full name.'];
+      if (email.trim().length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = ['Enter a valid email address.'];
       if (password.length < 8 || password.length > 72 || new TextEncoder().encode(password).length > 72) errors.password = ['Use 8–72 characters, within 72 UTF-8 bytes.'];
-      if (password !== confirmPassword) errors.confirmPassword = ['Passwords do not match.'];
+      if (mode === 'register' && password !== confirmPassword) errors.confirmPassword = ['Passwords do not match.'];
       if (Object.keys(errors).length) { setFieldErrors(errors); return; }
     }
     setBusy(true);

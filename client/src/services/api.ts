@@ -12,7 +12,15 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   let body: Envelope<T>;
   try { body = await response.json() as Envelope<T>; } catch { throw new ApiError('Unexpected server response.', response.status); }
   if (!response.ok || !body.ok || body.data === undefined) {
-    if (response.status === 403) csrfToken = null;
+    if (response.status === 403) {
+      csrfToken = null;
+      const session = await fetch('/api/auth/me', { credentials: 'same-origin' }).catch(() => null);
+      if (session?.status === 401) window.dispatchEvent(new Event('modave:session-expired'));
+    }
+    if (response.status === 401 && !['/api/auth/login', '/api/auth/me'].includes(path)) {
+      csrfToken = null;
+      window.dispatchEvent(new Event('modave:session-expired'));
+    }
     throw new ApiError(body.error || 'Something went wrong.', response.status, body.details);
   }
   const value = body.data;

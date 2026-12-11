@@ -17,7 +17,7 @@ const auth: RequestHandler = (req, res, next) => req.session.userId ? next() : r
 const csrf: RequestHandler = (req, res, next) => {
   const received = req.get('x-csrf-token') || '';
   const expected = req.session.csrfToken || '';
-  if (!received || !expected || received.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(received), Buffer.from(expected))) {
+  if (!/^[a-f0-9]{64}$/.test(received) || !expected || !crypto.timingSafeEqual(Buffer.from(received), Buffer.from(expected))) {
     res.status(403).json({ ok: false, error: 'Your session has expired. Refresh and try again.' }); return;
   }
   next();
@@ -33,6 +33,7 @@ export function createApp() {
   if (config.NODE_ENV === 'production') app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet());
+  app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   app.use(express.json({ limit: '16kb' }));
   app.use(session({
     name: cookieName, secret: config.SESSION_SECRET, resave: false, saveUninitialized: false,
@@ -91,6 +92,7 @@ export function createApp() {
     if (res.headersSent) { next(error); return; }
     if (error?.code === 11000) { res.status(409).json({ ok: false, error: 'An account with this email already exists.' }); return; }
     if (error?.type === 'entity.too.large') { res.status(400).json({ ok: false, error: 'Request is too large.' }); return; }
+    if (error?.type === 'entity.parse.failed') { res.status(400).json({ ok: false, error: 'Invalid request. Please check your details.' }); return; }
     console.error('Request failed:', error?.name || 'UnknownError');
     res.status(500).json({ ok: false, error: 'Something went wrong. Please try again.' });
   };
