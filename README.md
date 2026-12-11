@@ -11,8 +11,12 @@
 
 ## Project Deliverables
 
+- **Live Website:** [MODAVÉ](https://modave-two.vercel.app)
 - **Source Code:** [GitHub Repository](https://github.com/ayushcmd/modave-ecommerce)
 - **Marketing Poster:** [View Marketing Poster](https://drive.google.com/drive/folders/1Biz9jfENApunUNuaDj76fBRUU6M__oAU)
+- **Freelance Project Proposal:** [View Project Proposal (PDF)](docs/MODAVE_Freelance_Project_Proposal.pdf)
+
+The proposal outlines proposed work. Implemented functionality and current limitations are documented below. Personal contact details have been removed from the public PDF.
 
 ## Project Overview
 
