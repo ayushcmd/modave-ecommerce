@@ -22,7 +22,7 @@ The proposal outlines proposed work. Implemented functionality and current limit
 
 MODAVÉ is a B2C fashion project developed for **ClientHunt — Freelanthropy**, serving Men, Women, Kids and Accessories shoppers. Its visual identity uses a black-and-orange textured gradient, bold typography and rounded controls.
 
-The application includes an editorial storefront and customer registration, login and profile management backed by an Express API and MongoDB. Account functionality has been tested locally. The [live storefront](https://modave-two.vercel.app) is deployed on Vercel; production account services await hosted database and session configuration. Collection cards link to a browseable sample catalogue with search, category filters and product detail pages. A shopping bag supports quantity changes, removal and totals; checkout and order placement are not implemented.
+The application includes an editorial storefront and customer registration, login and profile management backed by an Express API and MongoDB. Account functionality is verified both locally and on the [live storefront](https://modave-two.vercel.app) deployed on Vercel with MongoDB Atlas. Collection cards link to a browseable sample catalogue with search, category filters and product detail pages. A shopping bag supports quantity changes, removal and totals; checkout and order placement are not implemented.
 
 ## Technology Stack
 
@@ -105,7 +105,7 @@ Keep this process running. The local API connects to the `modave` database and c
 
 The [User model](server/src/models/User.ts) stores `_id`, `fullName`, normalized unique `email`, `passwordHash`, `phone`, `address`, `createdAt` and `updatedAt`. Address fields are `line`, `city`, `state`, `pinCode` and `country`. Password hashes are excluded from normal queries and public responses. `connect-mongo` stores expiring sessions in a separate collection.
 
-Local integration tests verified account creation, authenticated requests and persisted profile updates. Production database connectivity remains unverified pending Atlas configuration.
+Local integration tests and live production checks verified database health (`/api/health` HTTP 200), account creation, authenticated requests, session persistence, persisted profile updates and logout against MongoDB Atlas.
 
 ## Running the Application
 
@@ -201,7 +201,7 @@ Generated files, dependencies, private environments and local database storage a
 
 The browser routes are `/`, `/products`, `/products/:productId`, `/cart`, `/register`, `/login` and `/profile`. The API provides health, CSRF, registration, login, logout, current-user and profile endpoints. Profile authorization uses the session's user ID.
 
-On 11 December 2026, lint, type checking and the production build passed, and ten local API integration tests passed. Browser checks also verified signup, login, refresh persistence, profile updates, logout and expired-session handling. See the [verification report](docs/verification.md) for scope and remaining limits. This is local verification, not confirmation of production account availability.
+On 13 December 2026, lint, type checking and production builds passed, 10 server API integration tests and 7 client catalogue/cart unit tests passed, and live verification on `https://modave-two.vercel.app` confirmed `/api/health` (HTTP 200), registration, login, refresh persistence, profile updates, logout, catalogue browsing, variant selection and shopping bag persistence. See the [verification report](docs/verification.md) for the earlier local baseline.
 
 The hero adapts the owner's PortfolioStore99 shader and styles. Collection photographs are used under the [Unsplash License](https://unsplash.com/license): [Ethan Hasenfratz](https://unsplash.com/photos/a-man-wearing-a-jacket-mgI2mkvUxEQ), [Artem Artemov](https://unsplash.com/photos/a-person-wearing-a-garment-6FRQpPxqF-o), [Yujia Tang](https://unsplash.com/photos/boy-in-white-t-shirt-and-blue-shorts-standing-on-seashore-during-daytime--CUg2tKMHV4) and [Mobina Ghazazani](https://unsplash.com/photos/a-black-leather-bag-on-a-yellow-background-lnbuoKz2GlM).
 
@@ -215,9 +215,9 @@ Kids' imagery uses representative Pexels stock photography: [Green hoodie](https
 
 ## Known Limitations
 
-- **Production accounts:** Hosted MongoDB and session configuration are pending. Registration, login and profile updates are not operational on the deployed storefront. The Vercel API returns 503 for unavailable account services and health; guest session restoration returns 401.
+- **Production accounts:** Operational on `https://modave-two.vercel.app` with MongoDB Atlas, `connect-mongo` sessions, `HttpOnly`/`Secure`/`SameSite=Lax` cookies and CSRF protection (`/api/health` returns HTTP 200).
 - **Shopping functionality:** The catalogue uses typed sample data in `client/src/data/catalogue.ts`, not MongoDB. Stock is illustrative, not persistent inventory. The shopping bag uses browser sessionStorage for non-sensitive product IDs, colours, sizes and quantities; it persists on refresh and navigation in the same tab, not across devices or after the browser session ends. It is not account-specific or backed by the database. Checkout, payments, order confirmation and order history are not implemented. Catalogue and bag work without account services.
-- **Catalogue verification:** Catalogue, variant and shopping bag tests are provided but have not been executed in this branch review. The earlier verification report applies to authentication and the original storefront only.
+- **Catalogue verification:** Client unit tests (`client/tests/catalogue.test.mjs`, `client/tests/cart.test.mjs`) and live browser checks verified catalogue filtering, variant selection and bag persistence.
 - **Account lifecycle:** Email verification, password reset, social login and account deletion are absent.
 - **Coverage and accessibility:** Automated tests cover API scenarios; browser flows were checked manually through automation but have no committed browser test suite. Reduced motion uses the CSS hero fallback; accessibility has not been fully audited.
 - **Production hardening:** Rate limits use process memory and are not shared across Vercel instances. The root TypeScript build covers the workspaces; Vercel compiles the API entry separately.
